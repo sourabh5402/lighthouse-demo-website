@@ -21,6 +21,10 @@ home=rep(home,[
  # intro plays once per visit, not every time you come back to the home page
  ("else play()}","else{let seen=false;try{seen=sessionStorage.getItem('lhIntro')==='1';sessionStorage.setItem('lhIntro','1')}catch(e){}if(seen){setup();render(END+500)}else play()}}"),
 ])
+import re
+def meta(h,txt):
+    return re.sub(r'(</title>)',r'\1\n<meta name="claude:search" content="'+txt+'">',h,count=1)
+home=meta(home,'Home page prototype for Lighthouse, a stationery brand. It opens with a drawn notebook animation, then a hero, a product carousel, a perforated-corner feature and a scroll story for the Habit Cheque. Links through to the Pocket Note product page.')
 open(os.path.join(R,'site','index.html'),'w').write(home)
 pdp=open(os.path.join(B,'pocket-note.raw.html')).read()
 pdp=rep(pdp,[
@@ -30,5 +34,6 @@ pdp=rep(pdp,[
  ('<a class="pair" href="#"><div class="im" style="background-image:var(--i-habit)">','<a class="pair" href="index.html#habit"><div class="im" style="background-image:var(--i-habit)">'),
 ])
 pdp=pdp.replace('<a href="#">Products</a>','<a href="pocket-note.html">Products</a>')
+pdp=meta(pdp,'Product page prototype for the Lighthouse Pocket Note, a pocket notebook sold in packs of four. Pick a cover colour and paper pattern, see the photo change, and read features and specs beside photos with dimensions. Links back to the home page.')
 open(os.path.join(R,'site','pocket-note.html'),'w').write(pdp)
 print('site built:',[ (f,os.path.getsize(os.path.join(R,'site',f))//1024) for f in os.listdir(os.path.join(R,'site'))])
